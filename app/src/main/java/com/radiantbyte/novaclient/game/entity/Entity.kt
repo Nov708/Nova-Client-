@@ -103,16 +103,16 @@ open class Entity(open val runtimeEntityId: Long, open val uniqueEntityId: Long)
         get() = Vector3f.from(rotationPitch, rotationYaw, rotationYawHead)
 
     open val isSneaking: Boolean
-        get() = metadata.flags.contains(EntityFlag.SNEAKING)
+        get() = metadata.getFlag(EntityFlag.SNEAKING)
 
     open val isSprinting: Boolean
-        get() = metadata.flags.contains(EntityFlag.SPRINTING)
+        get() = metadata.getFlag(EntityFlag.SPRINTING)
 
     open val isSwimming: Boolean
-        get() = metadata.flags.contains(EntityFlag.SWIMMING)
+        get() = metadata.getFlag(EntityFlag.SWIMMING)
 
     open val isGliding: Boolean
-        get() = metadata.flags.contains(EntityFlag.GLIDING)
+        get() = metadata.getFlag(EntityFlag.GLIDING)
 
     open val inventory = EntityInventory(this)
 

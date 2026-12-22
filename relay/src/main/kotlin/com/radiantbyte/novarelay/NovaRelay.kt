@@ -20,7 +20,7 @@ import org.cloudburstmc.protocol.bedrock.BedrockPeer
 import org.cloudburstmc.protocol.bedrock.BedrockPong
 import org.cloudburstmc.protocol.bedrock.PacketDirection
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodec
-import org.cloudburstmc.protocol.bedrock.codec.v844.Bedrock_v844
+import org.cloudburstmc.protocol.bedrock.codec.v1001.Bedrock_v1001
 import org.cloudburstmc.protocol.bedrock.netty.initializer.BedrockChannelInitializer
 import kotlin.random.Random
 
@@ -33,7 +33,7 @@ class NovaRelay(
     @Suppress("MemberVisibilityCanBePrivate")
     companion object {
 
-        val DefaultCodec: BedrockCodec = Bedrock_v844.CODEC
+        val DefaultCodec: BedrockCodec = Bedrock_v1001.CODEC
 
         val DefaultAdvertisement: BedrockPong = BedrockPong()
             .edition("MCPE")

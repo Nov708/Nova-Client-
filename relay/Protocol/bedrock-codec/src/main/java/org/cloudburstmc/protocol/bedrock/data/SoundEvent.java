@@ -878,5 +878,197 @@ public enum SoundEvent {
      * @since v843
      */
     MULTI_ITEM_SWAP,
+    /**
+     * @since v898
+     */
+    LUNGE_1,
+    /**
+     * @since v898
+     */
+    LUNGE_2,
+    /**
+     * @since v898
+     */
+    LUNGE_3,
+    /**
+     * @since v898
+     */
+    ATTACK_CRITICAL,
+    /**
+     * @since v898
+     */
+    SPEAR_ATTACK_HIT,
+    /**
+     * @since v898
+     */
+    SPEAR_ATTACK_MISS,
+    /**
+     * @since v898
+     */
+    WOODEN_SPEAR_ATTACK_HIT,
+    /**
+     * @since v898
+     */
+    WOODEN_SPEAR_ATTACK_MISS,
+    /**
+     * @since v898
+     */
+    IMITATE_PARCHED,
+    /**
+     * @since v898
+     */
+    IMITATE_CAMEL_HUSK,
+    /**
+     * @since v898
+     */
+    SPEAR_USE,
+    /**
+     * @since v898
+     */
+    WOODEN_SPEAR_USE,
+    /**
+     * @since v924
+     */
+    SADDLE_IN_WATER,
+    /**
+     * @since v924
+     */
+    STONE_SPEAR_ATTACK_HIT,
+    /**
+     * @since v924
+     */
+    IRON_SPEAR_ATTACK_HIT,
+    /**
+     * @since v924
+     */
+    COPPER_SPEAR_ATTACK_HIT,
+    /**
+     * @since v924
+     */
+    GOLDEN_SPEAR_ATTACK_HIT,
+    /**
+     * @since v924
+     */
+    DIAMOND_SPEAR_ATTACK_HIT,
+    /**
+     * @since v924
+     */
+    NETHERITE_SPEAR_ATTACK_HIT,
+    /**
+     * @since v924
+     */
+    STONE_SPEAR_ATTACK_MISS,
+    /**
+     * @since v924
+     */
+    IRON_SPEAR_ATTACK_MISS,
+    /**
+     * @since v924
+     */
+    COPPER_SPEAR_ATTACK_MISS,
+    /**
+     * @since v924
+     */
+    GOLDEN_SPEAR_ATTACK_MISS,
+    /**
+     * @since v924
+     */
+    DIAMOND_SPEAR_ATTACK_MISS,
+    /**
+     * @since v924
+     */
+    NETHERITE_SPEAR_ATTACK_MISS,
+    /**
+     * @since v924
+     */
+    STONE_SPEAR_USE,
+    /**
+     * @since v924
+     */
+    IRON_SPEAR_USE,
+    /**
+     * @since v924
+     */
+    COPPER_SPEAR_USE,
+    /**
+     * @since v924
+     */
+    GOLDEN_SPEAR_USE,
+    /**
+     * @since v924
+     */
+    DIAMOND_SPEAR_USE,
+    /**
+     * @since v924
+     */
+    NETHERITE_SPEAR_USE,
+    /**
+     * @since v944
+     */
+    PAUSE_GROWTH,
+    /**
+     * @since v944
+     */
+    RESET_GROWTH,
+    /**
+     * @since v975
+     */
+    PUSHED_BY_PLAYER,
+    /**
+     * @since v975
+     */
+    BOUNCE,
+    /**
+     * @since v1001
+     */
+    SLIME_LANDING,
+    /**
+     * @since v1001
+     */
+    ABSORB_BLOCK,
+    /**
+     * @since v1001
+     */
+    EJECT_BLOCK,
+    /**
+     * @since v1001
+     */
+    GEYSER_ERUPTION_START,
+    /**
+     * @since v1001
+     */
+    GEYSER_ERUPTION_ACTIVE,
+    /**
+     * @since v1001
+     */
+    RECORD_BOUNCE,
+    /**
+     * @since v1001
+     */
+    BUCKET_FILL_LAND_ANIMAL,
+    /**
+     * @since v1001
+     */
+    BUCKET_EMPTY_LAND_ANIMAL,
+    /**
+     * @since v1001
+     */
+    GEYSER_CONTINUOUS_ERUPTION_START,
+    /**
+     * @since v1001
+     */
+    GEYSER_CONTINUOUS_ERUPTION_ACTIVE,
+    /**
+     * @since v2168
+     */
+    MOUNT,
+    /**
+     * @since v2168
+     */
+    DISMOUNT,
+    /**
+     * @since v2168
+     */
+    STRAW_BED_BREAK_LEAVE,
     UNDEFINED
 }

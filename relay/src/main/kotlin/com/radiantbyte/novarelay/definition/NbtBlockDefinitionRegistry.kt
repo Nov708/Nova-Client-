@@ -23,11 +23,13 @@ class NbtBlockDefinitionRegistry(
     }
 
     override fun getDefinition(runtimeId: Int): BlockDefinition? {
-        return definitions.get(runtimeId)
+        // Blocks added after the bundled palette was generated (e.g. new 1.26.x blocks)
+        // fall back to an empty definition instead of null so packets can still be relayed.
+        return definitions.get(runtimeId) ?: NbtBlockDefinition(runtimeId, NbtMap.EMPTY)
     }
 
     override fun isRegistered(definition: BlockDefinition?): Boolean {
-        return definition != null && (definitions.get(definition.runtimeId) == definition)
+        return definition != null
     }
 
     @JvmRecord

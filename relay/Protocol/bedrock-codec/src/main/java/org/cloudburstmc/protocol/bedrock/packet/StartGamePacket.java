@@ -103,6 +103,24 @@ public class StartGamePacket implements BedrockPacket {
     boolean serverAuthoritativeBlockBreaking;
     // SyncedPlayerMovementSettings end
     public long currentTick;
+    /**
+     * Whether optional server join information follows in newer protocol versions.
+     *
+     * @since v944
+     */
+    public boolean hasServerJoinInformation;
+    /**
+     * @since v1001
+     */
+    public boolean isLoggingChat;
+    /**
+     * @since v1001
+     */
+    public int serverEditorConnectionPolicy;
+    /**
+     * @since v1001
+     */
+    public boolean allowAnonymousBlockDropsInEditorWorlds;
     public int enchantmentSeed;
     public NbtList<NbtMap> blockPalette;
     public final List<BlockPropertyData> blockProperties = new ObjectArrayList<>();
