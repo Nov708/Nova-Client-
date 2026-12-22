@@ -10,7 +10,6 @@ import com.radiantbyte.novaclient.game.module.combat.AntiKnockbackModule
 import com.radiantbyte.novaclient.game.module.combat.CrystalSmashModule
 import com.radiantbyte.novaclient.game.module.combat.HitAndRunModule
 import com.radiantbyte.novaclient.game.module.combat.HitboxModule
-import com.radiantbyte.novaclient.game.module.combat.KillauraModule
 import com.radiantbyte.novaclient.game.module.combat.TriggerBotModule
 import com.radiantbyte.novaclient.game.module.effect.AbsorptionModule
 import com.radiantbyte.novaclient.game.module.effect.BadOmenModule
@@ -132,7 +131,6 @@ object ModuleManager {
             add(PositionLoggerModule())
             add(MotionFlyModule())
             add(FreeCameraModule())
-            add(KillauraModule())
             add(NauseaModule())
             add(HealthBoostModule())
             add(JumpBoostModule())
