@@ -79,5 +79,9 @@ public enum EntityEventType {
     /**
      * @since v898
      */
-    KINETIC_DAMAGE_DEALT
+    KINETIC_DAMAGE_DEALT,
+    /**
+     * @since v975
+     */
+    HURT_WITHOUT_RECEIVING_DAMAGE
 }
