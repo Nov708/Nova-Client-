@@ -11,4 +11,8 @@ public interface Definition {
      * @return runtime id
      */
     int getRuntimeId();
+
+    default int runtimeId() {
+        return getRuntimeId();
+    }
 }

@@ -20,6 +20,12 @@ public final class InventorySource {
     private final int containerId;
     private final Flag flag;
 
+    public Type type() { return type; }
+
+    public int containerId() { return containerId; }
+
+    public Flag flag() { return flag; }
+
     public static InventorySource fromContainerWindowId(int containerId) {
         checkNotNull(containerId, "containerId");
         return new InventorySource(Type.CONTAINER, containerId, Flag.NONE);

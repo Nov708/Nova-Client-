@@ -7,4 +7,8 @@ public interface NamedDefinition extends Definition {
      * @return identifier
      */
     String getIdentifier();
+
+    default String identifier() {
+        return getIdentifier();
+    }
 }

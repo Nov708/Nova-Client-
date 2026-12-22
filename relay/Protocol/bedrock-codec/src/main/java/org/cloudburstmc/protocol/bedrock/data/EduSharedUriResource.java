@@ -8,4 +8,8 @@ public class EduSharedUriResource {
 
     String buttonName;
     String linkUri;
+
+    public String buttonName() { return buttonName; }
+
+    public String linkUri() { return linkUri; }
 }

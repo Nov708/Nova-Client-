@@ -17,6 +17,7 @@ public class ServerboundDataStorePacket implements BedrockPacket {
     public String path;
     public Object data;
     public int updateCount;
+    public int pathUpdateCount;
 
     @Override
     public PacketSignal handle(BedrockPacketHandler handler) {

@@ -14,6 +14,14 @@ public class EditorNetworkPacket implements BedrockPacket {
      * @since v712
      */
     public boolean routeToManager;
+    /**
+     * @since v944
+     */
+    public String rawVariantName;
+    /**
+     * @since v944
+     */
+    public String rawVariantData;
 
     @Override
     public final PacketSignal handle(BedrockPacketHandler handler) {

@@ -105,6 +105,8 @@ public class CommandParam {
     private final CommandParamType paramType;
     private final int defaultValue;
 
+    public static final CommandParam CLOCK_TIME_MARKER_NAME = new CommandParam(CommandParamType.CLOCK_TIME_MARKER_NAME);
+
     public CommandParam(CommandParamType paramType) {
         this.paramType = paramType;
         this.defaultValue = -1;

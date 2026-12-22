@@ -6,4 +6,8 @@ import lombok.Value;
 public class EnchantData {
     private final int type;
     private final int level;
+
+    public int type() { return type; }
+
+    public int level() { return level; }
 }

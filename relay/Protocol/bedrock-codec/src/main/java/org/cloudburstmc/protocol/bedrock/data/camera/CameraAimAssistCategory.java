@@ -14,4 +14,5 @@ public class CameraAimAssistCategory {
     private List<CameraAimAssistPriority> blockTagPriorities = new ArrayList<>();
     private Integer entityDefaultPriorities;
     private Integer blockDefaultPriorities;
+    private List<CameraAimAssistPriority> entityTypeFamiliesPriorities = new ArrayList<>();
 }

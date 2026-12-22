@@ -22,6 +22,18 @@ public interface ItemDefinition extends NamedDefinition {
         return null;
     }
 
+    default boolean componentBased() {
+        return isComponentBased();
+    }
+
+    default NbtMap componentData() {
+        return getComponentData();
+    }
+
+    default ItemVersion version() {
+        return getVersion();
+    }
+
     default ItemVersion getVersion() {
         return ItemVersion.LEGACY;
     }

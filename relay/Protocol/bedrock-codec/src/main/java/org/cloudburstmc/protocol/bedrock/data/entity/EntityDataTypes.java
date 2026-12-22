@@ -1,5 +1,6 @@
 package org.cloudburstmc.protocol.bedrock.data.entity;
 
+import org.cloudburstmc.protocol.bedrock.data.SoundEvent;
 import lombok.experimental.UtilityClass;
 import org.cloudburstmc.math.vector.Vector3f;
 import org.cloudburstmc.math.vector.Vector3i;
@@ -266,7 +267,7 @@ public class EntityDataTypes {
     /**
      * @since v503
      */
-    public static final EntityDataType<Integer> HEARTBEAT_SOUND_EVENT = new EntityDataType<>(Integer.class, "HEARTBEAT_SOUND_EVENT");
+    public static final EntityDataType<SoundEvent> HEARTBEAT_SOUND_EVENT = new EntityDataType<>(SoundEvent.class, "HEARTBEAT_SOUND_EVENT");
     /**
      * @since v527
      */

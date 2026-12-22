@@ -13,13 +13,13 @@ public class ServerboundDataStoreSerializer_v924 extends ServerboundDataStoreSer
     public void serialize(ByteBuf buffer, BedrockCodecHelper helper, ServerboundDataStorePacket packet) {
         super.serialize(buffer, helper, packet);
 
-        buffer.writeIntLE(packet.getUpdate().getPathUpdateCount());
+        buffer.writeIntLE(packet.getPathUpdateCount());
     }
 
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, ServerboundDataStorePacket packet) {
         super.deserialize(buffer, helper, packet);
 
-        packet.getUpdate().setPathUpdateCount((int) buffer.readUnsignedIntLE());
+        packet.setPathUpdateCount((int) buffer.readUnsignedIntLE());
     }
 }
