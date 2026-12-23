@@ -17,6 +17,7 @@ import com.radiantbyte.novaclient.game.ModuleManager
 import com.radiantbyte.novaclient.game.module.visual.ESPModule
 import com.radiantbyte.novaclient.model.CaptureModeModel
 import com.radiantbyte.novaclient.overlay.OverlayManager
+import com.radiantbyte.novaclient.util.DebugLog
 import com.radiantbyte.novaclient.render.RenderOverlayView
 import com.radiantbyte.novarelay.NovaRelay
 import com.radiantbyte.novarelay.NovaRelaySession
@@ -121,12 +122,15 @@ object Services {
                 Definitions.loadBlockPalette()
             }.exceptionOrNull()?.let {
                 it.printStackTrace()
+                DebugLog.error("Palette", "Load block palette error: ${it.message}", it)
                 context.toast("Load block palette error: ${it.message}")
             }
 
             val selectedAccount = AccountManager.selectedAccount
 
             runCatching {
+                DebugLog.info("Relay", "Starting relay -> ${captureModeModel.serverHostName}:${captureModeModel.serverPort}")
+                DebugLog.info("Relay", "Codec: ${NovaRelay.DefaultCodec.minecraftVersion} (protocol ${NovaRelay.DefaultCodec.protocolVersion})")
                 clearNetworkCaches()
                 
                 val remoteAddress = NovaAddress(
@@ -160,6 +164,7 @@ object Services {
                 }
             }.exceptionOrNull()?.let {
                 it.printStackTrace()
+                DebugLog.error("Relay", "Start NovaRelay error: ${it.message}", it)
                 context.toast("Start NovaRelay error: ${it.message}")
             }
         }

@@ -61,6 +61,10 @@ class AppContext : Application(), Thread.UncaughtExceptionHandler {
     }
 
     override fun uncaughtException(t: Thread, e: Throwable) {
+        try {
+            com.radiantbyte.novaclient.util.DebugLog.error("Crash", "Uncaught in ${t.name}", e)
+        } catch (_: Throwable) {
+        }
         val stackTrace = e.stackTraceToString()
         val deviceInfo = buildString {
             val declaredFields = Build::class.java.declaredFields
