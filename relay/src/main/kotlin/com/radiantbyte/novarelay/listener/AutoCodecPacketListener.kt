@@ -43,7 +43,7 @@ class AutoCodecPacketListener(
     }
 
     private fun patchCodecIfNeeded(codec: BedrockCodec): BedrockCodec {
-        return if (patchCodec && codec.protocolVersion > 729) {
+        return if (patchCodec && codec.protocolVersion > 729 && codec.protocolVersion <= 844) {
             codec.toBuilder()
                 .updateSerializer(InventoryContentPacket::class.java, InventoryContentSerializer_v729.INSTANCE)
                 .updateSerializer(InventorySlotPacket::class.java, InventorySlotSerializer_v729.INSTANCE)
