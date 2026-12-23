@@ -57,6 +57,7 @@ class AutoCodecPacketListener(
         if (packet is RequestNetworkSettingsPacket) {
             try {
                 val protocolVersion = packet.protocolVersion
+                println("RequestNetworkSettings: client protocol=$protocolVersion")
                 val bedrockCodec = patchCodecIfNeeded(fetchCodecIfClosest(protocolVersion))
                 println("Fetched bedrock codec: ${bedrockCodec.protocolVersion} for protocol: $protocolVersion")
 

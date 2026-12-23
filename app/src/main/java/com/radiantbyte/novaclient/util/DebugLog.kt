@@ -36,9 +36,63 @@ object DebugLog {
             while (lines.size > 300) lines.removeAt(0)
             if (show) showOverlay()
         }
+        writeToFiles(line)
+    }
+
+    private val sessionFileName = "nova_log_" + SimpleDateFormat("MMdd_HHmmss", Locale.US).format(Date()) + ".txt"
+    private var downloadUri: android.net.Uri? = null
+
+    @Synchronized
+    private fun writeToFiles(line: String) {
+        val ctx = try { AppContext.instance } catch (_: Throwable) { return }
         try {
-            val dir = AppContext.instance.getExternalFilesDir(null) ?: AppContext.instance.filesDir
+            val dir = ctx.getExternalFilesDir(null) ?: ctx.filesDir
             File(dir, "nova_log.txt").appendText(line + "\n")
+        } catch (_: Throwable) {
+        }
+        // Public copy in the Download folder (visible in Files app / Downloads)
+        try {
+            val resolver = ctx.contentResolver
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                if (downloadUri == null) {
+                    val values = android.content.ContentValues().apply {
+                        put(android.provider.MediaStore.Downloads.DISPLAY_NAME, sessionFileName)
+                        put(android.provider.MediaStore.Downloads.MIME_TYPE, "text/plain")
+                        put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download")
+                    }
+                    downloadUri = resolver.insert(
+                        android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values
+                    )
+                }
+                downloadUri?.let { uri ->
+                    resolver.openOutputStream(uri, "wa")?.use { it.write((line + "\n").toByteArray()) }
+                }
+            } else {
+                val pub = android.os.Environment.getExternalStoragePublicDirectory(
+                    android.os.Environment.DIRECTORY_DOWNLOADS
+                )
+                File(pub, sessionFileName).appendText(line + "\n")
+            }
+        } catch (_: Throwable) {
+        }
+    }
+
+    /** Sends System.out / System.err (println, printStackTrace) from the relay into the log. */
+    fun captureStdStreams() {
+        fun stream(tag: String, level: Boolean) = java.io.PrintStream(object : java.io.OutputStream() {
+            private val sb = StringBuilder()
+            override fun write(b: Int) {
+                if (b == '\n'.code) flushLine() else sb.append(b.toChar())
+            }
+            private fun flushLine() {
+                val s = sb.toString().trimEnd()
+                sb.setLength(0)
+                if (s.isNotEmpty()) add(if (level) "E" else "I", tag, s, false)
+            }
+        }, true)
+        try {
+            System.setOut(stream("out", false))
+            System.setErr(stream("err", true))
         } catch (_: Throwable) {
         }
     }

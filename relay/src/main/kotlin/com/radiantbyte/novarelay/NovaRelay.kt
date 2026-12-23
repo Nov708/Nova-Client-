@@ -95,6 +95,7 @@ class NovaRelay(
             .childHandler(object : BedrockChannelInitializer<NovaRelaySession.ServerSession>() {
 
                 override fun createSession0(peer: BedrockPeer, subClientId: Int): NovaRelaySession.ServerSession {
+                    println("Client connected to relay: ${peer.channel.remoteAddress()} subClientId=$subClientId")
                     return NovaRelaySession(peer, subClientId, this@NovaRelay)
                         .also {
                             novaRelaySession = it
@@ -121,6 +122,8 @@ class NovaRelay(
             .bind()
             .awaitUninterruptibly()
             .also {
+                println("NovaRelay bind on ${localAddress.hostName}:${localAddress.port} success=${it.isSuccess} cause=${it.cause()}")
+                it.cause()?.printStackTrace()
                 it.channel().pipeline().remove(RakServerRateLimiter.NAME)
                 channelFuture = it
             }

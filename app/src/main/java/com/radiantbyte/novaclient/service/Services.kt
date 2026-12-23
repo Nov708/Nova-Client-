@@ -129,6 +129,7 @@ object Services {
             val selectedAccount = AccountManager.selectedAccount
 
             runCatching {
+                DebugLog.captureStdStreams()
                 DebugLog.info("Relay", "Starting relay -> ${captureModeModel.serverHostName}:${captureModeModel.serverPort}")
                 DebugLog.info("Relay", "Codec: ${NovaRelay.DefaultCodec.minecraftVersion} (protocol ${NovaRelay.DefaultCodec.protocolVersion})")
                 clearNetworkCaches()
