@@ -32,6 +32,10 @@ jobs:
     - name: Build debug APK
       run: ./gradlew assembleDebug --stacktrace -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64
 
+    - name: Codec self-check (loads every protocol version)
+      continue-on-error: true
+      run: ./gradlew :relay:Protocol:bedrock-codec:codecCheck -q -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64 2>&1 | grep -v "^$" | tee codec-check.txt | tail -150
+
     - name: Upload debug APK
       uses: actions/upload-artifact@v4
       with:

@@ -29,3 +29,9 @@ dependencies {
     // Tests
     testImplementation(libs.junit)
 }
+
+tasks.register<JavaExec>("codecCheck") {
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("codeccheck.CodecCheck")
+    args(file("src/main/java/org/cloudburstmc/protocol/bedrock/codec").absolutePath)
+}
