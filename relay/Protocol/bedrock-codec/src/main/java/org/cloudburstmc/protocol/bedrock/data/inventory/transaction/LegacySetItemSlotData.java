@@ -6,4 +6,8 @@ import lombok.Value;
 public class LegacySetItemSlotData {
     private final int containerId;
     private final byte[] slots;
+
+    public int containerId() { return containerId; }
+
+    public byte[] slots() { return slots; }
 }

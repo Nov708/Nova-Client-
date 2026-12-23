@@ -17,6 +17,16 @@ public class InventoryActionData {
         this(source, slot, fromItem, toItem, 0);
     }
 
+    public InventorySource source() { return source; }
+
+    public int slot() { return slot; }
+
+    public ItemData fromItem() { return fromItem; }
+
+    public ItemData toItem() { return toItem; }
+
+    public int stackNetworkId() { return stackNetworkId; }
+
     public InventoryActionData reverse() {
         return new InventoryActionData(source, slot, toItem, fromItem, stackNetworkId);
     }
