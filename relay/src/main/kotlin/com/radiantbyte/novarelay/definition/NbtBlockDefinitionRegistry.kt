@@ -32,10 +32,9 @@ class NbtBlockDefinitionRegistry(
         return definition != null
     }
 
-    @JvmRecord
-    data class NbtBlockDefinition(val runtimeId: Int, val tag: NbtMap) : BlockDefinition {
+    data class NbtBlockDefinition(private val id: Int, val tag: NbtMap) : BlockDefinition {
         override fun getRuntimeId(): Int {
-            return runtimeId
+            return id
         }
     }
 
